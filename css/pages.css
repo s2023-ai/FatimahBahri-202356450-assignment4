@@ -20,11 +20,11 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(320px, 0.8fr) minmax(520px, 1.2fr);
+  grid-template-columns: minmax(280px, 0.85fr) minmax(420px, 1.15fr);
   align-items: center;
-  gap: clamp(3rem, 6vw, 7rem);
+  gap: clamp(2rem, 5vw, 6rem);
   min-height: calc(100vh - var(--nav-height));
-  padding-block: 4rem;
+  padding-block: clamp(2rem, 6vh, 6rem);
 }
 
 .hero-greeting {
@@ -58,8 +58,11 @@
 
 .hero-visual {
   position: relative;
+  width: 100%;
+  max-width: 900px;
   aspect-ratio: 10 / 7;
   overflow: visible;
+  isolation: isolate;
 }
 
 .hero-item {
@@ -71,13 +74,15 @@
   display: block;
   width: 100%;
   height: auto;
+  max-width: 100%;
+  object-fit: contain;
   transition: transform 0.4s ease;
 }
 
 .hero-scene {
   top: 0;
   left: 0;
-  width: 77%;
+  width: 78%;
   z-index: 1;
 }
 
@@ -87,16 +92,25 @@
 
 .hero-hedgehog {
   bottom: 0;
-  left: -1%;
-  width: 24%;
+  left: 0;
+  width: clamp(130px, 24%, 250px);
   z-index: 2;
 }
 
 .hero-robot {
   right: 0;
   bottom: 0;
-  width: 24%;
+  width: clamp(130px, 24%, 250px);
   z-index: 2;
+}
+
+/* Transparent character images should remain above the scene. */
+.hero-hedgehog img,
+.hero-robot img {
+  position: relative;
+  z-index: 3;
+  background: transparent;
+  mix-blend-mode: normal;
 }
 
 .hero-scene:hover img,
@@ -407,10 +421,23 @@
 
   .hero-visual {
     order: -1;
+    width: min(100%, 760px);
+    margin-inline: auto;
   }
 
   .contact-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero {
+    grid-template-columns: minmax(360px, 0.85fr) minmax(620px, 1.15fr);
+    gap: clamp(4rem, 7vw, 9rem);
+  }
+
+  .hero-visual {
+    max-width: 1100px;
   }
 }
 
@@ -425,6 +452,25 @@
 
   .hero-title .script {
     margin-left: 4rem;
+  }
+
+  .hero-visual {
+    aspect-ratio: 10 / 8;
+    margin-top: 1rem;
+  }
+
+  .hero-scene {
+    width: 100%;
+  }
+
+  .hero-hedgehog {
+    left: 2%;
+    width: 30%;
+  }
+
+  .hero-robot {
+    right: 2%;
+    width: 30%;
   }
 
   .card-grid {
@@ -691,4 +737,136 @@
 
 .modal-next {
   right: -1rem;
+}
+/* ---------- Final hero sizing fix ---------- */
+
+.hero {
+  width: min(92vw, 1500px);
+  max-width: 1500px;
+  min-height: calc(100vh - var(--nav-height));
+  grid-template-columns: minmax(420px, 0.9fr) minmax(650px, 1.1fr);
+  gap: clamp(3rem, 7vw, 9rem);
+  padding-block: clamp(3rem, 8vh, 8rem);
+}
+
+.hero-greeting {
+  font-size: clamp(1.8rem, 2.5vw, 3rem);
+}
+
+.hero-title {
+  font-size: clamp(4rem, 7vw, 8rem);
+}
+
+.hero-intro {
+  max-width: 32ch;
+  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+}
+
+.hero-visual {
+  width: 100%;
+  max-width: 1050px;
+  transform: scale(1.08);
+  transform-origin: center;
+}
+
+.hero-scene {
+  width: 82%;
+}
+
+.hero-hedgehog {
+  width: clamp(170px, 25%, 300px);
+  left: 0;
+}
+
+.hero-robot {
+  width: clamp(170px, 25%, 300px);
+  right: 0;
+}
+
+/* Increase the nav spacing slightly */
+.site-header,
+header {
+  padding-inline: clamp(2rem, 4vw, 5rem);
+}
+/* ---------- Fluid layout for large screens ---------- */
+
+.hero,
+.work,
+.contact,
+.about-page,
+.projects-page {
+  width: min(92vw, 1600px);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.hero {
+  min-height: calc(100vh - var(--nav-height));
+  gap: clamp(3rem, 7vw, 9rem);
+}
+
+.hero-title {
+  font-size: clamp(4rem, 7vw, 8rem);
+}
+
+.hero-intro {
+  font-size: clamp(1.1rem, 1.8vw, 1.7rem);
+}
+
+.work-title,
+.about-page .page-title,
+.projects-page .page-title {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+}
+
+.card-grid {
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.project-card-link img {
+  height: clamp(12rem, 16vw, 18rem);
+}
+
+.contact-title {
+  font-size: clamp(4rem, 9vw, 10rem);
+}
+@media (max-width: 760px) {
+  .hero,
+  .work,
+  .contact,
+  .about-page,
+  .projects-page {
+    width: calc(100% - 2rem);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-visual {
+    order: -1;
+    transform: none;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-meta {
+    align-items: center;
+  }
 }

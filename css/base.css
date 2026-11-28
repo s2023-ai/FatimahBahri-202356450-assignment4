@@ -18,10 +18,12 @@
   --font-script: "Satisfy", "Brush Script MT", cursive;
 
   /* Layout */
-  --nav-height: 80px;
-  --page-width: 1200px;
-  --page-gutter: clamp(1rem, 4vw, 3.5rem);
-  --radius: 24px;
+/* ---------- Layout ---------- */
+
+--nav-height: clamp(70px, 5vw, 100px);
+--page-width: min(92vw, 1600px);
+--page-gutter: clamp(1rem, 4vw, 4rem);
+--radius: clamp(16px, 2vw, 24px);
 
   color-scheme: light;
 }
@@ -56,9 +58,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 1.1vw, 1.25rem);
   line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 img {
