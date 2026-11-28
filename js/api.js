@@ -1,60 +1,21 @@
 /* ==========================================================
-   api.js — Random design inspiration quotes
+   api.js — Random inspirational quotes
    ========================================================== */
 
-   const QUOTE_URL =
-  "https://dummyjson.com/quotes/random";
-
-/* Design quotes from https://www.designbetter.co/design-quotes 
-  const DESIGN_QUOTES = [
-  {
-    text: "Design is intelligence made visible.",
-    author: "Alina Wheeler"
-  },
-  {
-    text: "Good design is as little design as possible.",
-    author: "Dieter Rams"
-  },
-  {
-    text: "Design is not just what it looks like and feels like. Design is how it works.",
-    author: "Steve Jobs"
-  },
-  {
-    text: "Design creates culture. Culture shapes values. Values determine the future.",
-    author: "Robert L. Peters"
-  },
-  {
-    text: "Everything is designed. Few things are designed well.",
-    author: "Brian Reed"
-  },
-  {
-    text: "Design is thinking made visual.",
-    author: "Saul Bass"
-  },
-  {
-    text: "The details are not the details. They make the design.",
-    author: "Charles Eames"
-  },
-  {
-    text: "Design is a solution to a problem.",
-    author: "John Maeda"
-  },
-  {
-    text: "Simplicity is the ultimate sophistication.",
-    author: "Leonardo da Vinci"
-  },
-  {
-    text: "Design is the intermediary between information and understanding.",
-    author: "Hans Hofmann"
-  }
-];*/
+const QUOTE_URL = "https://dummyjson.com/quotes/random";
 
 const quoteText = document.getElementById("quote-text");
 const quoteAuthor = document.getElementById("quote-author");
 const quoteButton = document.getElementById("quote-refresh");
 
+/* Fallback quote shown if the API is unavailable */
+const FALLBACK_QUOTE = {
+  text: "Keep creating, keep learning, and keep moving forward.",
+  author: "Fatimah Bahri"
+};
+
 /* ----------------------------------------------------------
-   Fetches a quote from an external API.
+   Fetches a random quote from the external API.
    Includes timeout, HTTP error checking, and data validation.
    ---------------------------------------------------------- */
 async function fetchQuote() {
@@ -92,12 +53,28 @@ async function fetchQuote() {
    Displays the quote safely using textContent.
    ---------------------------------------------------------- */
 function showQuote(quote) {
+  if (!quoteText || !quoteAuthor) {
+    return;
+  }
+
   quoteText.textContent = `“${quote.text}”`;
   quoteAuthor.textContent = `— ${quote.author}`;
 }
 
 /* ----------------------------------------------------------
-   Loads the quote when the page opens or when the visitor
+   Displays a loading message while requesting the quote.
+   ---------------------------------------------------------- */
+function showLoadingState() {
+  if (!quoteText || !quoteAuthor) {
+    return;
+  }
+
+  quoteText.textContent = "Loading inspiration…";
+  quoteAuthor.textContent = "";
+}
+
+/* ----------------------------------------------------------
+   Loads a new quote when the page opens or when the visitor
    clicks the New Quote button.
    ---------------------------------------------------------- */
 async function loadQuote() {
@@ -106,25 +83,15 @@ async function loadQuote() {
   }
 
   quoteButton.disabled = true;
-  quoteText.textContent = "Loading inspiration…";
-  quoteAuthor.textContent = "";
+  showLoadingState();
 
   try {
     const quote = await fetchQuote();
-
     showQuote(quote);
   } catch (error) {
     console.error("Quote request failed:", error);
 
-    if (error.name === "AbortError") {
-      quoteText.textContent =
-        "The request took too long. Please try again.";
-    } else {
-      quoteText.textContent =
-        "Could not load inspiration right now. Please try again.";
-    }
-
-    quoteAuthor.textContent = "";
+    showQuote(FALLBACK_QUOTE);
   } finally {
     quoteButton.disabled = false;
   }
