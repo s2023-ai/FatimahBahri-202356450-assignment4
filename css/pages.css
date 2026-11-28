@@ -884,3 +884,20 @@ header {
     grid-template-columns: 1fr;
   }
 }
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn-secondary {
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+}
+
+.btn-secondary:hover {
+  color: var(--btn-text);
+  background: var(--accent);
+}
